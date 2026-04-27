@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>أدوات التقييم - منى مصطفى</title>
-    <!-- خط القاهرة من جوجل -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --light-green: #4CAF50;
-            --dark-blue: #0D47A1;
-            --pink: #E91E63;
+            --bg: #f0f4f8;
+            --header-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --hover-shadow: 0 20px 40px rgba(0,0,0,0.15);
         }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: 'Cairo', sans-serif;
-            background-color: #f8fafc;
-            margin: 0;
-            padding: 0;
+            background-color: var(--bg);
             color: #1e293b;
             display: flex;
             flex-direction: column;
@@ -27,115 +27,245 @@
 
         header {
             text-align: center;
-            padding: 50px 20px;
+            padding: 50px 20px 40px;
             width: 100%;
-            background: white;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-            margin-bottom: 40px;
+            background: var(--header-bg);
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
         }
 
         .logo {
-            width: 160px;
+            width: 140px;
             height: auto;
             margin-bottom: 20px;
             border-radius: 20px;
         }
 
         h1 {
-            font-size: 2.5rem;
-            margin: 10px 0;
+            font-size: 2.4rem;
+            font-weight: 900;
             color: #0f172a;
+            margin-bottom: 8px;
         }
 
         .name {
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             color: #64748b;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
+            font-weight: 600;
         }
 
         .tagline {
-            font-size: 1.2rem;
-            color: #334155;
-            max-width: 600px;
+            font-size: 1.05rem;
+            color: #475569;
+            max-width: 580px;
             margin: 0 auto;
             font-style: italic;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
+        /* ---- Grid ---- */
         .container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
             width: 90%;
             max-width: 1100px;
-            padding-bottom: 60px;
+            padding-bottom: 70px;
         }
 
+        /* ---- Card ---- */
         .card {
             text-decoration: none;
             color: white;
-            padding: 30px;
-            border-radius: 24px;
+            padding: 34px 28px;
+            border-radius: 22px;
             text-align: center;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
             justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -30%;
+            width: 80%;
+            height: 80%;
+            background: rgba(255,255,255,0.12);
+            border-radius: 50%;
+            pointer-events: none;
         }
 
         .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
         }
 
         .card h2 {
-            font-size: 1.8rem;
-            margin: 0 0 10px 0;
-        }
-
-        .card p {
-            font-size: 1rem;
-            opacity: 0.9;
+            font-size: 1.6rem;
+            font-weight: 800;
             margin: 0;
         }
 
-        /* الألوان */
-        .btn-green { background-color: var(--light-green); }
-        .btn-blue { background-color: var(--dark-blue); }
-        .btn-pink { background-color: var(--pink); }
+        .card p {
+            font-size: 0.95rem;
+            opacity: 0.88;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ---- Color Map ---- */
+        /* mapped from Arabic color names in the sheet */
+        .color-اخضر-فاتح      { background: linear-gradient(135deg, #43a047, #2e7d32); }
+        .color-ازرق-سماوي     { background: linear-gradient(135deg, #0288d1, #01579b); }
+        .color-زهري-فاتح      { background: linear-gradient(135deg, #e91e63, #ad1457); }
+        .color-اصفر-فاتح      { background: linear-gradient(135deg, #f9a825, #e65100); }
+        .color-بنفسجي         { background: linear-gradient(135deg, #7b1fa2, #4a148c); }
+        .color-احمر            { background: linear-gradient(135deg, #e53935, #b71c1c); }
+        .color-برتقالي        { background: linear-gradient(135deg, #fb8c00, #e65100); }
+        .color-فيروزي         { background: linear-gradient(135deg, #00897b, #004d40); }
+        .color-رمادي           { background: linear-gradient(135deg, #607d8b, #37474f); }
+        .color-default         { background: linear-gradient(135deg, #546e7a, #263238); }
+
+        /* ---- Loading / Error ---- */
+        .status-msg {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid #e2e8f0;
+            border-top-color: #0288d1;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
 
         @media (max-width: 600px) {
-            h1 { font-size: 2rem; }
+            h1 { font-size: 1.8rem; }
             .container { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <img src="https://i.postimg.cc/cCsnyqs1/1777154483984.png" alt="الشعار" class="logo">
-        <h1>أدوات التقييم</h1>
-        <div class="name">بإشراف: منى مصطفى</div>
-        <p class="tagline">"منصة رقمية متطورة تهدف إلى تجويد عمليات التقييم وبناء مسارات تعلم ذكية وفعالة."</p>
-    </header>
+<header>
+    <img src="https://i.postimg.cc/cCsnyqs1/1777154483984.png" alt="الشعار" class="logo">
+    <h1>أدوات التقييم</h1>
+    <div class="name">بإشراف: منى مصطفى</div>
+    <p class="tagline">"منصة رقمية متطورة تهدف إلى تجويد عمليات التقييم وبناء مسارات تعلم ذكية وفعالة."</p>
+</header>
 
-    <div class="container">
-        <a href="https://1002237392-ux.github.io/muna_platform_plus/" class="card btn-green" target="_blank">
-            <h2>تقييم ذكي</h2>
-            <p>بناء نموذج - منصة التقييم الذكي</p>
-        </a>
-
-        <a href="https://1002237392-ux.github.io/Muna_Masar/" class="card btn-blue" target="_blank">
-            <h2>مسار</h2>
-            <p>تخطيط خطط تدخل مهنية</p>
-        </a>
-
-        <a href="https://1002237392-ux.github.io/muna_assess_mate/" class="card btn-pink" target="_blank">
-            <h2>تقييم بديل</h2>
-            <p>تخطيط مهام وأدوات تقييم بديلة</p>
-        </a>
+<div class="container" id="cards-container">
+    <div class="status-msg">
+        <div class="spinner"></div>
+        جاري تحميل الأدوات...
     </div>
+</div>
+
+<script>
+    // ── Google Sheets CSV export URL ──────────────────────────────────────────
+    // استبدل SHEET_ID بمعرف ملف الإكسل الخاص بك (الجزء بين /d/ و /edit في الرابط)
+    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTokP4m3B83t8pK69FuDIDcpG8F9lNLrXjRe5S7h5DP4WStqDQQEv80_oMFppEjeHfdSPXRsTNQHVYg/pub?gid=0&single=true&output=csv';
+
+    // ── Color normaliser ──────────────────────────────────────────────────────
+    // يحول اسم اللون العربي إلى class name آمن
+    function colorClass(raw) {
+        if (!raw) return 'color-default';
+        // remove spaces, keep Arabic letters and hyphens
+        const key = raw.trim().replace(/\s+/g, '-');
+        return 'color-' + key;
+    }
+
+    // ── Parse CSV (handles quoted fields) ────────────────────────────────────
+    function parseCSV(text) {
+        const rows = [];
+        const lines = text.split(/\r?\n/);
+        for (const line of lines) {
+            if (!line.trim()) continue;
+            const cols = [];
+            let cur = '';
+            let inQ = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') { inQ = !inQ; continue; }
+                if (ch === ',' && !inQ) { cols.push(cur.trim()); cur = ''; continue; }
+                cur += ch;
+            }
+            cols.push(cur.trim());
+            rows.push(cols);
+        }
+        return rows;
+    }
+
+    // ── Build cards ───────────────────────────────────────────────────────────
+    function buildCards(rows) {
+        const container = document.getElementById('cards-container');
+        container.innerHTML = '';
+
+        // row[0] = header → skip
+        const dataRows = rows.slice(1).filter(r => r[0] && r[2]); // must have name & link
+
+        if (dataRows.length === 0) {
+            container.innerHTML = '<div class="status-msg">⚠️ لا توجد بيانات في الجدول.</div>';
+            return;
+        }
+
+        dataRows.forEach(row => {
+            const name  = row[0] || '';   // عمود A - اسم الزر
+            const desc  = row[1] || '';   // عمود B - وصف
+            const link  = row[2] || '#';  // عمود C - رابط
+            const color = row[3] || '';   // عمود D - لون الزر
+
+            const a = document.createElement('a');
+            a.href        = link.trim();
+            a.target      = '_blank';
+            a.rel         = 'noopener noreferrer';
+            a.className   = `card ${colorClass(color)}`;
+
+            a.innerHTML = `
+                <h2>${name}</h2>
+                ${desc ? `<p>${desc}</p>` : ''}
+            `;
+
+            container.appendChild(a);
+        });
+    }
+
+    // ── Fetch & render ────────────────────────────────────────────────────────
+    async function loadSheet() {
+        try {
+            const res = await fetch(CSV_URL);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const text = await res.text();
+            const rows = parseCSV(text);
+            buildCards(rows);
+        } catch (err) {
+            document.getElementById('cards-container').innerHTML =
+                `<div class="status-msg">
+                    ⚠️ تعذّر تحميل البيانات.<br>
+                    <small>تأكد أن الملف مشارَك بصلاحية "أي شخص لديه الرابط يمكنه العرض".</small><br>
+                    <small style="color:#94a3b8">${err.message}</small>
+                </div>`;
+        }
+    }
+
+    loadSheet();
+</script>
 
 </body>
 </html>
